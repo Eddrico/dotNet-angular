@@ -1,0 +1,113 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: lifecycle-demo.component.html -->
+<!-- DESCRIPCIÓN: Template para demostrar los lifecycles de Angular -->
+<!-- ============================================ -->
+
+<div class="lifecycle-demo-container">
+  <h1>🔄 Demostración de Lifecycles de Angular</h1>
+
+  <div class="info-section">
+    <h2>📋 Información</h2>
+    <p>
+      Este componente demuestra los hooks del ciclo de vida de Angular.
+      Abre la consola del navegador (F12) para ver todos los logs.
+    </p>
+    <p><strong>Contador:</strong> {{ counter }}</p>
+    <button (click)="incrementCounter()" class="btn btn-primary">
+      ➕ Incrementar Contador
+    </button>
+    <button (click)="clearLogs()" class="btn btn-secondary">
+      🗑️ Limpiar Logs
+    </button>
+  </div>
+
+  <!-- Elemento de referencia para ViewChild -->
+  <div #demoElement class="demo-element">
+    <p>Este es un elemento de referencia para &#64;ViewChild</p>
+  </div>
+
+  <div class="logs-section">
+    <h2>📝 Logs de Lifecycles</h2>
+    <div class="logs-container">
+      <div
+        *ngFor="let log of lifecycleLogs"
+        class="log-entry"
+        [class.constructor]="log.includes('constructor')"
+        [class.ngOnInit]="log.includes('ngOnInit')"
+        [class.ngOnDestroy]="log.includes('ngOnDestroy')"
+        [class.ngAfterViewInit]="log.includes('ngAfterViewInit')"
+        [class.user-action]="log.includes('User Action')"
+      >
+        {{ log }}
+      </div>
+      <div *ngIf="lifecycleLogs.length === 0" class="no-logs">
+        No hay logs aún. Los logs aparecerán cuando se ejecuten los hooks.
+      </div>
+    </div>
+  </div>
+
+  <div class="explanation-section">
+    <h2>📚 Orden de Ejecución de los Lifecycles</h2>
+    <ol class="lifecycle-order">
+      <li>
+        <strong>constructor</strong> - Se ejecuta cuando se crea la instancia
+        del componente
+      </li>
+      <li>
+        <strong>ngOnChanges</strong> - Se ejecuta cuando cambian los &#64;Input()
+        (solo si hay &#64;Input)
+      </li>
+      <li>
+        <strong>ngOnInit</strong> - Se ejecuta UNA VEZ después de la
+        inicialización (ideal para cargar datos)
+      </li>
+      <li>
+        <strong>ngDoCheck</strong> - Se ejecuta en cada detección de cambios
+        (cuidado: muy frecuente)
+      </li>
+      <li>
+        <strong>ngAfterContentInit</strong> - Se ejecuta UNA VEZ después de
+        inicializar el contenido proyectado
+      </li>
+      <li>
+        <strong>ngAfterContentChecked</strong> - Se ejecuta después de cada
+        verificación del contenido
+      </li>
+      <li>
+        <strong>ngAfterViewInit</strong> - Se ejecuta UNA VEZ después de
+        inicializar la vista (ideal para acceder al DOM)
+      </li>
+      <li>
+        <strong>ngAfterViewChecked</strong> - Se ejecuta después de cada
+        verificación de la vista
+      </li>
+      <li>
+        <strong>ngOnDestroy</strong> - Se ejecuta ANTES de destruir el
+        componente (ideal para limpiar recursos)
+      </li>
+    </ol>
+  </div>
+
+  <div class="tips-section">
+    <h2>💡 Tips Importantes</h2>
+    <ul>
+      <li>
+        <strong>ngOnInit:</strong> Usa para cargar datos, suscribirte a
+        observables, inicializar variables
+      </li>
+      <li>
+        <strong>ngOnDestroy:</strong> Usa para limpiar suscripciones, intervalos,
+        event listeners
+      </li>
+      <li>
+        <strong>ngAfterViewInit:</strong> Usa para acceder a elementos del DOM
+        con &#64;ViewChild
+      </li>
+      <li>
+        <strong>ngDoCheck:</strong> Evita usarlo a menos que sea absolutamente
+        necesario (se ejecuta muy frecuentemente)
+      </li>
+    </ul>
+  </div>
+</div>
+

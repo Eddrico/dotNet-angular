@@ -1,0 +1,95 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: azure-blob.component.html -->
+<!-- DESCRIPCIÓN: Template del componente de Azure Blob Storage -->
+<!-- ============================================ -->
+
+<div class="azure-container">
+  <h1>Azure Blob Storage</h1>
+  <p class="description">
+    Este componente demuestra la integración con Azure Blob Storage.
+    Puedes ver contenedores, listar archivos y subir nuevos archivos.
+  </p>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="alert alert-error">
+    {{ error }}
+  </div>
+
+  <!-- Mensaje de éxito -->
+  <div *ngIf="uploadSuccess" class="alert alert-success">
+    ✅ Archivo subido exitosamente
+  </div>
+
+  <!-- Sección de contenedores -->
+  <div class="section">
+    <h2>Contenedores</h2>
+    <div class="actions">
+      <button (click)="loadContainers()" class="btn btn-primary" [disabled]="loading">
+        🔄 Actualizar
+      </button>
+    </div>
+
+    <div *ngIf="loading && containers.length === 0" class="loading">
+      Cargando contenedores...
+    </div>
+
+    <div *ngIf="!loading || containers.length > 0">
+      <select 
+        [(ngModel)]="selectedContainer" 
+        (change)="onContainerChange()"
+        class="select-container"
+      >
+        <option value="demo-container">demo-container (nuevo)</option>
+        <option *ngFor="let container of containers" [value]="container">
+          {{ container }}
+        </option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Sección de archivos -->
+  <div class="section">
+    <h2>Archivos en: {{ selectedContainer }}</h2>
+    <div class="actions">
+      <button (click)="loadFiles()" class="btn btn-primary" [disabled]="loading">
+        🔄 Actualizar
+      </button>
+    </div>
+
+    <div *ngIf="loading && files.length === 0" class="loading">
+      Cargando archivos...
+    </div>
+
+    <div *ngIf="!loading || files.length > 0">
+      <div *ngIf="files.length === 0" class="empty-state">
+        No hay archivos en este contenedor.
+      </div>
+      <ul *ngIf="files.length > 0" class="file-list">
+        <li *ngFor="let file of files">
+          📄 {{ file }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Sección de subida -->
+  <div class="section">
+    <h2>Subir Archivo</h2>
+    <div class="upload-area">
+      <input 
+        type="file" 
+        id="fileInput"
+        (change)="onFileSelected($event)"
+        [disabled]="loading"
+        class="file-input"
+      >
+      <label for="fileInput" class="file-label">
+        📤 Seleccionar archivo para subir
+      </label>
+    </div>
+    <p class="help-text">
+      El archivo se subirá al contenedor: <strong>{{ selectedContainer }}</strong>
+    </p>
+  </div>
+</div>
+

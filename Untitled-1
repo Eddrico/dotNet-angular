@@ -1,0 +1,27 @@
+using System;
+
+public static class Kata
+{
+    public static string Disemvowel(string str)
+    {
+        string newStr = "";
+        foreach (char c in str)
+        {
+            switch (c)
+            {
+                case 'a':
+                case 'e':
+                case 'i':
+                case 'o':
+                case 'u':
+                    break;
+                default:
+                    newStr = newStr + c;
+                    break;
+
+            }
+        }
+        return newStr;
+    }
+}
+

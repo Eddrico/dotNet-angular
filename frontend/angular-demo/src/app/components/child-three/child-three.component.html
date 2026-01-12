@@ -1,0 +1,66 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: child-three.component.html -->
+<!-- DESCRIPCIÓN: Template del componente hijo tres con two-way binding -->
+<!-- ============================================ -->
+
+<div class="child-three-container">
+  <h3>👶 Componente Hijo Tres</h3>
+  <p class="description">
+    Este componente demuestra <strong>Two-Way Binding</strong> con el padre
+  </p>
+
+  <div class="data-section">
+    <h4>🔄 Valor Compartido (Two-Way Binding)</h4>
+    <div class="value-display">
+      <strong>Valor actual:</strong>
+      <span class="value">{{ sharedValue || "Vacío" }}</span>
+    </div>
+  </div>
+
+  <div class="input-section">
+    <h4>✏️ Modificar desde el Hijo</h4>
+    <div class="input-group">
+      <input
+        type="text"
+        [(ngModel)]="sharedValue"
+        (ngModelChange)="sharedValueChange.emit($event)"
+        class="form-input"
+        placeholder="Escribe algo..."
+      />
+      <p class="hint">
+        💡 Cambia este valor y se actualizará automáticamente en el padre
+      </p>
+    </div>
+  </div>
+
+  <div class="actions-section">
+    <h4>🔧 Acciones</h4>
+    <div class="button-group">
+      <button (click)="updateValue('Hola desde el hijo!')" class="btn btn-primary">
+        Establecer "Hola desde el hijo!"
+      </button>
+      <button (click)="incrementSharedCounter()" class="btn btn-success">
+        Incrementar Contador
+      </button>
+      <button (click)="resetValue()" class="btn btn-warning">
+        Resetear
+      </button>
+    </div>
+  </div>
+
+  <div class="explanation-section">
+    <h4>📚 Cómo Funciona</h4>
+    <p>
+      Este componente usa la <strong>convención de Angular</strong> para two-way binding:
+    </p>
+    <ul>
+      <li><code>&#64;Input() sharedValue</code> - Recibe el valor del padre</li>
+      <li><code>&#64;Output() sharedValueChange</code> - Emite cambios al padre</li>
+      <li>
+        El padre usa: <code>[(sharedValue)]="valor"</code> que Angular expande a:
+        <code>[sharedValue]="valor" (sharedValueChange)="valor = $event"</code>
+      </li>
+    </ul>
+  </div>
+</div>
+

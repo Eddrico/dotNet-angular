@@ -1,0 +1,294 @@
+/* ============================================ */
+/* ESTILOS: parent-demo.component.css */
+/* ============================================ */
+
+.parent-demo-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #555;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+}
+
+h3 {
+  color: #666;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.info-section {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.communication-section {
+  background: #e7f3ff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #007bff;
+}
+
+.received-data {
+  margin-top: 10px;
+}
+
+.received-data p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.methods-section {
+  margin-top: 30px;
+}
+
+.method-card {
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.method-card h3 {
+  color: #007bff;
+  margin-top: 0;
+}
+
+.method-card p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.component-wrapper {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 5px;
+  border: 1px dashed #ccc;
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #545b62;
+}
+
+.btn-success {
+  background-color: #28a745;
+  color: white;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+.explanation-section {
+  background: #fff3cd;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 30px;
+  border-left: 4px solid #ffc107;
+}
+
+.methods-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.methods-table th,
+.methods-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.methods-table th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+  color: #333;
+}
+
+.methods-table tr:hover {
+  background-color: #f5f5f5;
+}
+
+/* Estilos para Two-Way Binding Demo */
+.two-way-binding-demo {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #007bff;
+}
+
+.input-section {
+  margin-bottom: 20px;
+}
+
+.input-section label {
+  display: block;
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 16px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #007bff;
+  border-radius: 5px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #0056b3;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.hint {
+  margin-top: 8px;
+  color: #666;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.output-section {
+  margin: 20px 0;
+  padding: 15px;
+  background: #ffffff;
+  border-radius: 5px;
+  border-left: 4px solid #28a745;
+}
+
+.output-section p {
+  margin-bottom: 10px;
+  color: #333;
+  font-weight: bold;
+}
+
+.value-display {
+  padding: 15px;
+  background: #e7f3ff;
+  border-radius: 5px;
+  font-size: 18px;
+  color: #007bff;
+  font-weight: bold;
+  min-height: 30px;
+  word-break: break-word;
+}
+
+.code-explanation {
+  margin-top: 20px;
+  padding: 15px;
+  background: #1e1e1e;
+  border-radius: 5px;
+  color: #d4d4d4;
+}
+
+.code-explanation p {
+  color: #d4d4d4;
+  margin-bottom: 10px;
+}
+
+.code-explanation code {
+  display: block;
+  padding: 10px;
+  background: #2d2d2d;
+  border-radius: 3px;
+  color: #4ecdc4;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+
+.explanation-text {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #999;
+}
+
+.explanation-text code {
+  font-size: 12px;
+  padding: 5px;
+  display: inline-block;
+  background: #2d2d2d;
+  color: #95e1d3;
+}
+
+/* Estilos adicionales para two-way binding con componente hijo */
+.parent-section {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 2px solid #9c27b0;
+}
+
+.parent-section h4 {
+  color: #9c27b0;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.value-display-section {
+  margin-top: 15px;
+  padding: 15px;
+  background: #f3e5f5;
+  border-radius: 5px;
+}
+
+.value-display-section p {
+  margin-bottom: 10px;
+  color: #333;
+  font-weight: bold;
+}

@@ -1,0 +1,42 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: child-one.component.html -->
+<!-- DESCRIPCIÓN: Template del componente hijo uno -->
+<!-- ============================================ -->
+
+<div class="child-one-container">
+  <h3>👶 Componente Hijo Uno</h3>
+  <p class="description">
+    Este componente demuestra <strong>&#64;Input()</strong> y
+    <strong>&#64;Output()</strong>
+  </p>
+
+  <div class="data-section">
+    <h4>📥 Datos Recibidos del Padre (&#64;Input)</h4>
+    <div class="data-item">
+      <strong>Mensaje en el hijo:</strong> {{ messageFromParent || "Ninguno" }}
+    </div>
+    <div class="data-item">
+      <strong>Contador del padre en el hijo:</strong> {{ counterFromParent }}
+    </div>
+  </div>
+
+  <div class="data-section">
+    <h4>📤 Datos del Hijo</h4>
+    <div class="data-item">
+      <strong>Contador interno:</strong> {{ childCounter }}
+    </div>
+  </div>
+
+  <div class="actions-section">
+    <h4>🔧 Acciones</h4>
+    <div class="button-group">
+      <button (click)="sendMessageToParent()" class="btn btn-primary">
+        Enviar Mensaje al Padre
+      </button>
+      <button (click)="incrementAndSend()" class="btn btn-success">
+        Incrementar y Enviar
+      </button>
+    </div>
+  </div>
+</div>
+

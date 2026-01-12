@@ -1,0 +1,174 @@
+/* ============================================ */
+/* ESTILOS: lifecycle-demo.component.css */
+/* ============================================ */
+
+.lifecycle-demo-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  color: #333;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h2 {
+  color: #555;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+}
+
+.info-section {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.info-section p {
+  margin: 10px 0;
+}
+
+.btn {
+  padding: 10px 20px;
+  margin: 5px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #545b62;
+}
+
+.demo-element {
+  background: #e7f3ff;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 20px 0;
+  border-left: 4px solid #007bff;
+}
+
+.logs-section {
+  margin-top: 30px;
+}
+
+.logs-container {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 15px;
+  border-radius: 5px;
+  max-height: 400px;
+  overflow-y: auto;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+.log-entry {
+  padding: 5px;
+  margin: 2px 0;
+  border-left: 3px solid transparent;
+  transition: background-color 0.2s;
+}
+
+.log-entry:hover {
+  background-color: #2d2d2d;
+}
+
+.log-entry.constructor {
+  border-left-color: #ff6b6b;
+}
+
+.log-entry.ngOnInit {
+  border-left-color: #4ecdc4;
+}
+
+.log-entry.ngAfterViewInit {
+  border-left-color: #45b7d1;
+}
+
+.log-entry.ngOnDestroy {
+  border-left-color: #f7b731;
+}
+
+.log-entry.user-action {
+  border-left-color: #95e1d3;
+}
+
+.no-logs {
+  color: #888;
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+}
+
+.explanation-section {
+  background: #fff3cd;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 30px;
+  border-left: 4px solid #ffc107;
+}
+
+.lifecycle-order {
+  line-height: 1.8;
+}
+
+.lifecycle-order li {
+  margin: 10px 0;
+  padding-left: 10px;
+}
+
+.tips-section {
+  background: #d1ecf1;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 30px;
+  border-left: 4px solid #17a2b8;
+}
+
+.tips-section ul {
+  line-height: 1.8;
+}
+
+.tips-section li {
+  margin: 10px 0;
+}
+
+/* Scrollbar personalizado para el contenedor de logs */
+.logs-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.logs-container::-webkit-scrollbar-track {
+  background: #2d2d2d;
+}
+
+.logs-container::-webkit-scrollbar-thumb {
+  background: #555;
+  border-radius: 4px;
+}
+
+.logs-container::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}

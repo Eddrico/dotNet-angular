@@ -1,0 +1,85 @@
+/* ============================================ */
+/* ESTILOS: child-two.component.css */
+/* ============================================ */
+
+.child-two-container {
+  background: #ffffff;
+  border: 2px solid #28a745;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 10px 0;
+}
+
+.child-two-container h3 {
+  color: #28a745;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.data-section {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  border-left: 3px solid #28a745;
+}
+
+.data-section h4 {
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.shared-data {
+  margin-top: 10px;
+}
+
+.data-item {
+  margin: 8px 0;
+  padding: 5px 0;
+  color: #555;
+}
+
+.no-data {
+  color: #999;
+  font-style: italic;
+  padding: 10px;
+  text-align: center;
+}
+
+.actions-section {
+  margin-top: 15px;
+}
+
+.actions-section h4 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.btn-warning {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+}
+

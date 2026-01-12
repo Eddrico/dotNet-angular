@@ -1,0 +1,225 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: parent-demo.component.html -->
+<!-- DESCRIPCIÓN: Template del componente padre -->
+<!-- ============================================ -->
+
+<div class="parent-demo-container">
+  <h1>👨‍👩‍👧‍👦 Comunicación entre Componentes</h1>
+
+  <div class="info-section">
+    <h2>📋 Información del Padre</h2>
+    <p><strong>Mensaje del padre:</strong> {{ parentMessage }}</p>
+    <p><strong>Contador del padre:</strong> {{ parentCounter }}</p>
+    <div class="button-group">
+      <button (click)="updateParentMessage()" class="btn btn-primary">
+        Actualizar Mensaje
+      </button>
+      <button (click)="incrementParentCounter()" class="btn btn-primary">
+        Incrementar Contador
+      </button>
+    </div>
+  </div>
+
+  <div class="communication-section">
+    <h2>📨 Datos Recibidos de los Hijos</h2>
+    <div class="received-data">
+      <p><strong>Mensaje del hijo en el padre:</strong> {{ messageFromChild || "Ninguno" }}</p>
+      <p><strong>Contador del hijo en el padre:</strong> {{ counterFromChild }}</p>
+    </div>
+  </div>
+
+  <div class="methods-section">
+    <h2>🔧 Métodos de Comunicación</h2>
+
+    <!-- MÉTODO 1: @Input() y @Output() -->
+    <div class="method-card">
+      <h3>1️⃣ &#64;Input() y &#64;Output()</h3>
+      <p>
+        El padre pasa datos al hijo con <strong>&#64;Input()</strong> y el hijo
+        envía datos al padre con <strong>&#64;Output()</strong>.
+      </p>
+      <div class="component-wrapper">
+        <app-child-one
+          [messageFromParent]="parentMessage"
+          [counterFromParent]="parentCounter"
+          (messageToParent)="onChildMessage($event)"
+          (counterToParent)="onChildCounterChange($event)"
+        ></app-child-one>
+      </div>
+    </div>
+
+    <!-- MÉTODO 2: ViewChild -->
+    <div class="method-card">
+      <h3>2️⃣ ViewChild</h3>
+      <p>
+        El padre accede directamente al componente hijo usando
+        <strong>&#64;ViewChild</strong>.
+      </p>
+      <div class="button-group">
+        <button (click)="callChildMethod()" class="btn btn-secondary">
+          Llamar Método del Hijo
+        </button>
+        <button (click)="resetChildCounter()" class="btn btn-secondary">
+          Resetear Contador del Hijo
+        </button>
+      </div>
+      <div class="component-wrapper">
+        <app-child-one
+          [messageFromParent]="parentMessage"
+          [counterFromParent]="parentCounter"
+          (messageToParent)="onChildMessage($event)"
+          (counterToParent)="onChildCounterChange($event)"
+        ></app-child-one>
+      </div>
+    </div>
+
+    <!-- MÉTODO 3: Two-Way Binding -->
+    <div class="method-card">
+      <h3>3️⃣ Two-Way Binding ([(ngModel)])</h3>
+      <p>
+        El <strong>two-way binding</strong> combina property binding y event binding.
+        Los cambios en el input se reflejan automáticamente en la variable y viceversa.
+      </p>
+      <div class="two-way-binding-demo">
+        <div class="input-section">
+          <label for="twoWayInput">
+            <strong>Input con Two-Way Binding:</strong>
+          </label>
+          <input
+            type="text"
+            id="twoWayInput"
+            [(ngModel)]="twoWayBindingValue"
+            class="form-input"
+            placeholder="Escribe algo..."
+          />
+          <p class="hint">
+            💡 Cambia el valor aquí y verás cómo se actualiza automáticamente abajo
+          </p>
+        </div>
+        <div class="output-section">
+          <p><strong>Valor actual:</strong></p>
+          <div class="value-display">{{ twoWayBindingValue }}</div>
+        </div>
+        <div class="code-explanation">
+          <p><strong>Código usado:</strong></p>
+          <code>[(ngModel)]="twoWayBindingValue"</code>
+          <p class="explanation-text">
+            Esto es equivalente a:
+            <code>[value]="twoWayBindingValue" (input)="twoWayBindingValue = $event.target.value"</code>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MÉTODO 4: Two-Way Binding con Componente Hijo -->
+    <div class="method-card">
+      <h3>4️⃣ Two-Way Binding con Componente Hijo</h3>
+      <p>
+        El <strong>two-way binding</strong> también funciona entre componentes padre e hijo.
+        Usa la convención de Angular: <code>&#64;Input()</code> + <code>&#64;Output()</code> con nombre "propiedadChange".
+      </p>
+      <div class="two-way-binding-demo">
+        <div class="parent-section">
+          <h4>👨‍💼 Desde el Padre</h4>
+          <div class="input-group">
+            <label for="parentInput">
+              <strong>Modificar desde el padre:</strong>
+            </label>
+            <input
+              type="text"
+              id="parentInput"
+              [(ngModel)]="sharedValueWithChild"
+              class="form-input"
+              placeholder="Escribe algo..."
+            />
+            <p class="hint">
+              💡 Cambia este valor y se actualizará automáticamente en el hijo
+            </p>
+          </div>
+          <div class="value-display-section">
+            <p><strong>Valor en el padre:</strong></p>
+            <div class="value-display">{{ sharedValueWithChild }}</div>
+          </div>
+        </div>
+        <div class="component-wrapper">
+          <app-child-three [(sharedValue)]="sharedValueWithChild"></app-child-three>
+        </div>
+        <div class="code-explanation">
+          <p><strong>Código usado en el padre:</strong></p>
+          <code>[(sharedValue)]="sharedValueWithChild"</code>
+          <p class="explanation-text">
+            Angular expande esto a:
+            <code>[sharedValue]="sharedValueWithChild" (sharedValueChange)="sharedValueWithChild = $event"</code>
+          </p>
+          <p class="explanation-text">
+            <strong>En el hijo:</strong> Necesitas <code>&#64;Input() sharedValue</code> y
+            <code>&#64;Output() sharedValueChange</code> (el nombre del Output debe ser: propiedad + "Change")
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MÉTODO 5: Servicio Compartido -->
+    <div class="method-card">
+      <h3>4️⃣ Servicio Compartido</h3>
+      <p>
+        Los componentes comparten datos a través de un servicio compartido usando
+        <strong>Observables</strong>.
+      </p>
+      <div class="button-group">
+        <button (click)="updateSharedData()" class="btn btn-success">
+          Actualizar Datos Compartidos
+        </button>
+      </div>
+      <div class="component-wrapper">
+        <app-child-two></app-child-two>
+      </div>
+    </div>
+  </div>
+
+  <div class="explanation-section">
+    <h2>📚 Resumen de Métodos</h2>
+    <table class="methods-table">
+      <thead>
+        <tr>
+          <th>Método</th>
+          <th>Dirección</th>
+          <th>Cuándo Usar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>&#64;Input()</strong></td>
+          <td>Padre → Hijo</td>
+          <td>Pasar datos simples del padre al hijo</td>
+        </tr>
+        <tr>
+          <td><strong>&#64;Output()</strong></td>
+          <td>Hijo → Padre</td>
+          <td>Enviar eventos/datos del hijo al padre</td>
+        </tr>
+        <tr>
+          <td><strong>&#64;ViewChild</strong></td>
+          <td>Padre → Hijo</td>
+          <td>Acceder directamente a métodos/propiedades del hijo</td>
+        </tr>
+        <tr>
+          <td><strong>[(ngModel)]</strong></td>
+          <td>Bidireccional</td>
+          <td>Two-way binding para formularios (input, textarea, select)</td>
+        </tr>
+        <tr>
+          <td><strong>[(propiedad)]</strong></td>
+          <td>Bidireccional</td>
+          <td>Two-way binding entre componentes (requiere &#64;Input + &#64;Output con nombre "propiedadChange")</td>
+        </tr>
+        <tr>
+          <td><strong>Servicio Compartido</strong></td>
+          <td>Bidireccional</td>
+          <td>Compartir datos entre múltiples componentes</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+

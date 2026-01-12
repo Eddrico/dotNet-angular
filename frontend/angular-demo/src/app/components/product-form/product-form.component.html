@@ -1,0 +1,92 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: product-form.component.html -->
+<!-- DESCRIPCIÓN: Template del formulario de productos -->
+<!-- ============================================ -->
+
+<div class="form-container">
+  <h1>{{ isEditMode ? 'Editar Producto' : 'Nuevo Producto' }}</h1>
+
+  <!-- Indicador de carga -->
+  <div *ngIf="loading" class="loading">
+    {{ isEditMode ? 'Cargando producto...' : 'Guardando producto...' }}
+  </div>
+
+  <!-- Formulario -->
+  <!-- [formGroup]: Vincula el formulario HTML con el FormGroup de TypeScript -->
+  <!-- (ngSubmit): Se ejecuta cuando se envía el formulario -->
+  <form [formGroup]="productForm" (ngSubmit)="onSubmit()" *ngIf="!loading || !isEditMode">
+    
+    <!-- Campo: Nombre -->
+    <div class="form-group">
+      <label for="name">Nombre *</label>
+      <input 
+        type="text" 
+        id="name" 
+        formControlName="name"
+        [class.invalid]="f['name'].invalid && f['name'].touched"
+      >
+      <!-- Mostrar errores de validación -->
+      <div *ngIf="f['name'].invalid && f['name'].touched" class="error-message">
+        <span *ngIf="f['name'].errors?.['required']">El nombre es obligatorio</span>
+        <span *ngIf="f['name'].errors?.['maxlength']">El nombre no puede exceder 100 caracteres</span>
+      </div>
+    </div>
+
+    <!-- Campo: Descripción -->
+    <div class="form-group">
+      <label for="description">Descripción</label>
+      <textarea 
+        id="description" 
+        formControlName="description"
+        rows="4"
+      ></textarea>
+      <div *ngIf="f['description'].invalid && f['description'].touched" class="error-message">
+        <span *ngIf="f['description'].errors?.['maxlength']">La descripción no puede exceder 500 caracteres</span>
+      </div>
+    </div>
+
+    <!-- Campo: Precio -->
+    <div class="form-group">
+      <label for="price">Precio *</label>
+      <input 
+        type="number" 
+        id="price" 
+        formControlName="price"
+        step="0.01"
+        min="0.01"
+        [class.invalid]="f['price'].invalid && f['price'].touched"
+      >
+      <div *ngIf="f['price'].invalid && f['price'].touched" class="error-message">
+        <span *ngIf="f['price'].errors?.['required']">El precio es obligatorio</span>
+        <span *ngIf="f['price'].errors?.['min']">El precio debe ser mayor a 0</span>
+      </div>
+    </div>
+
+    <!-- Campo: Stock -->
+    <div class="form-group">
+      <label for="stock">Stock *</label>
+      <input 
+        type="number" 
+        id="stock" 
+        formControlName="stock"
+        min="0"
+        [class.invalid]="f['stock'].invalid && f['stock'].touched"
+      >
+      <div *ngIf="f['stock'].invalid && f['stock'].touched" class="error-message">
+        <span *ngIf="f['stock'].errors?.['required']">El stock es obligatorio</span>
+        <span *ngIf="f['stock'].errors?.['min']">El stock no puede ser negativo</span>
+      </div>
+    </div>
+
+    <!-- Botones de acción -->
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" [disabled]="productForm.invalid || loading">
+        {{ isEditMode ? 'Actualizar' : 'Crear' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        Cancelar
+      </button>
+    </div>
+  </form>
+</div>
+

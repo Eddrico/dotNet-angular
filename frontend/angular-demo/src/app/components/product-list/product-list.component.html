@@ -1,0 +1,67 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: product-list.component.html -->
+<!-- DESCRIPCIÓN: Template del componente de lista de productos -->
+<!-- ============================================ -->
+
+<div class="product-list-container">
+  <div class="header">
+    <h1>Lista de Productos</h1>
+    <!-- routerLink: Navega a la ruta de crear producto -->
+    <a routerLink="/products/new" class="btn btn-primary">
+      ➕ Nuevo Producto
+    </a>
+  </div>
+
+  <!-- Mensaje de error -->
+  <div *ngIf="error" class="alert alert-error">
+    {{ error }}
+  </div>
+
+  <!-- Indicador de carga -->
+  <div *ngIf="loading" class="loading">
+    Cargando productos...
+  </div>
+
+  <!-- Tabla de productos -->
+  <div *ngIf="!loading && !error" class="product-table">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- ngFor: Directiva para iterar sobre un array -->
+        <!-- Crea una fila por cada producto -->
+        <tr *ngFor="let product of products">
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.price | currencyFormat }}</td>
+          <td>{{ product.stock }}</td>
+          <td class="actions">
+            <!-- Botón para editar -->
+            <a [routerLink]="['/products/edit', product.id]" class="btn btn-sm btn-edit">
+              ✏️ Editar
+            </a>
+            <!-- Botón para eliminar -->
+            <button (click)="deleteProduct(product.id)" class="btn btn-sm btn-delete">
+              🗑️ Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Mensaje si no hay productos -->
+    <div *ngIf="products.length === 0" class="empty-state">
+      <p>No hay productos disponibles. ¡Crea uno nuevo!</p>
+    </div>
+  </div>
+</div>
+

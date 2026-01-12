@@ -1,0 +1,25 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: navbar.component.html -->
+<!-- DESCRIPCIÓN: Template del componente de navegación -->
+<!-- ============================================ -->
+
+<nav class="navbar">
+  <div class="navbar-container">
+    <!-- Logo/Título -->
+    <div class="navbar-brand">
+      <a routerLink="/">{{ title }}</a>
+    </div>
+
+    <!-- Menú de navegación -->
+    <ul class="navbar-menu">
+      <!-- routerLink: Directiva de Angular para navegación -->
+      <!-- routerLinkActive: Agrega clase cuando la ruta está activa -->
+      <li *ngFor="let item of navItems">
+        <a [routerLink]="item.path" routerLinkActive="active">
+          {{ item.label }}
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+

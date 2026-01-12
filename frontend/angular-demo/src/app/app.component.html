@@ -1,0 +1,23 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: app.component.html -->
+<!-- DESCRIPCIÓN: Template del componente raíz -->
+<!-- ============================================ -->
+
+<div class="app-container">
+  <!-- Componente de navegación (navbar) -->
+  <app-navbar></app-navbar>
+
+  <!-- Contenedor principal -->
+  <main class="main-content">
+    <!-- RouterOutlet: Aquí se renderizan los componentes según la ruta -->
+    <!-- Por ejemplo: /products muestra ProductListComponent -->
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer">
+    <p>Proyecto Demo - .NET + Angular + Azure Developer</p>
+    <p>Proyecto educativo con comentarios explicativos</p>
+  </footer>
+</div>
+

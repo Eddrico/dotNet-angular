@@ -1,0 +1,37 @@
+<!-- ============================================ -->
+<!-- TEMPLATE: child-two.component.html -->
+<!-- DESCRIPCIÓN: Template del componente hijo dos -->
+<!-- ============================================ -->
+
+<div class="child-two-container">
+  <h3>👶 Componente Hijo Dos</h3>
+  <p class="description">
+    Este componente demuestra comunicación con <strong>Servicio Compartido</strong>
+  </p>
+
+  <div class="data-section">
+    <h4>📡 Datos del Servicio Compartido</h4>
+    <div *ngIf="sharedData; else noData" class="shared-data">
+      <div class="data-item">
+        <strong>Mensaje:</strong> {{ sharedData.message }}
+      </div>
+      <div class="data-item" *ngIf="sharedData.timestamp">
+        <strong>Timestamp:</strong> {{ sharedData.timestamp | date: "medium" }}
+      </div>
+      <div class="data-item" *ngIf="sharedData.source">
+        <strong>Fuente:</strong> {{ sharedData.source }}
+      </div>
+    </div>
+    <ng-template #noData>
+      <div class="no-data">No hay datos compartidos aún</div>
+    </ng-template>
+  </div>
+
+  <div class="actions-section">
+    <h4>🔧 Acciones</h4>
+    <button (click)="updateDataFromChild()" class="btn btn-warning">
+      Actualizar desde Hijo
+    </button>
+  </div>
+</div>
+
